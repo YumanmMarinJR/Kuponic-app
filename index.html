@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="author" content="Yuman Marín Jr." />
-  <meta name="description" content="Kuponic - Guía digital de hoteles, discotecas, restaurantes, tiendas, licorerías y promociones en toda la isla." />
+  <meta name="description" content="Kuponic - Guía digital de hoteles, discotecas, restaurantes, tiendas, licorerías, taxis y promociones en toda la isla." />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="icon" type="image/jpeg" href="icon-512.jpg" />
   <title>Kuponic — Guía y Cupones en Toda la Isla</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -43,14 +43,14 @@
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('explorar')">
         <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-lg shadow-amber-500/20 p-1 border border-amber-400/30 overflow-hidden">
-          <img src="icon-512.png" alt="Kuponic" class="w-full h-full object-contain" />
+          <img src="icon-512.jpg" alt="Kuponic" class="w-full h-full object-contain" />
         </div>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-xl font-extrabold tracking-tight text-white">Kuponic</span>
             <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Toda la Isla</span>
           </div>
-          <p class="text-xs text-slate-400">Hoteles • Discotecas • Restaurantes • Tiendas • Licorerías</p>
+          <p class="text-xs text-slate-400">Hoteles • Discotecas • Restaurantes • Tiendas • Licorerías • Taxis</p>
         </div>
       </div>
 
@@ -82,17 +82,17 @@
             Nueva Esparta • Isla de Margarita
           </span>
           <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            Planes, compras y <span class="brand-text-gradient">cupones activos</span> en toda la isla
+            Planes, traslados y <span class="brand-text-gradient">cupones activos</span> en toda la isla
           </h1>
           <p class="text-sm sm:text-base text-slate-300">
-            Encuentra hoteles, discotecas, restaurantes, tiendas y licorerías destacadas. Filtra por categoría, revisa sus beneficios y escribe directo por WhatsApp.
+            Encuentra hoteles, discotecas, restaurantes, tiendas, licorerías y taxis destacados. Filtra por categoría, revisa sus beneficios y escribe directo por WhatsApp.
           </p>
         </div>
 
         <!-- Search & Filters -->
         <div class="mt-6 space-y-3 relative z-10">
           <div>
-            <input id="searchInput" type="text" oninput="renderVenues()" placeholder="Buscar hotel, discoteca, restaurante, tienda, licorería o zona..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+            <input id="searchInput" type="text" oninput="renderVenues()" placeholder="Buscar hotel, discoteca, restaurante, tienda, licorería, taxi o zona..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
           </div>
           <div class="flex flex-wrap gap-2 items-center" id="categoryFilters">
             <button onclick="setCategory('Todos')" data-cat="Todos" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950">Todos</button>
@@ -101,6 +101,7 @@
             <button onclick="setCategory('Restaurantes')" data-cat="Restaurantes" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700">Restaurantes</button>
             <button onclick="setCategory('Tiendas')" data-cat="Tiendas" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700">Tiendas</button>
             <button onclick="setCategory('Licorerías')" data-cat="Licorerías" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700">Licorerías</button>
+            <button onclick="setCategory('Taxis')" data-cat="Taxis" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700">Taxis</button>
             <button onclick="setCategory('Locales')" data-cat="Locales" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700">Otros Locales</button>
           </div>
         </div>
@@ -108,7 +109,7 @@
 
       <!-- Venues Grid -->
       <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">Establecimientos y beneficios</h2>
+        <h2 class="text-lg font-bold text-white">Establecimientos, servicios y beneficios</h2>
         <span id="venueCount" class="text-xs text-slate-400"></span>
       </div>
 
@@ -121,7 +122,7 @@
         <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-amber-300">Difusión en hoteles, aeropuerto y locales</span>
         <h2 class="text-2xl font-extrabold text-white">Código QR Oficial de Kuponic</h2>
         <p class="text-sm text-slate-300">
-          Coloca este código QR en recepciones de hoteles, mostradores de tiendas y licorerías, mesas de restaurantes y entradas de discotecas para abrir la guía de toda la isla al instante.
+          Coloca este código QR en recepciones de hoteles, mostradores de tiendas y licorerías, mesas de restaurantes, unidades de taxi y entradas de discotecas para abrir la guía de toda la isla al instante.
         </p>
         <div class="bg-white p-5 rounded-2xl inline-block mx-auto shadow-xl">
           <div id="generalQrContainer"></div>
@@ -130,180 +131,4 @@
           <label class="block text-xs text-slate-400">Enlace vinculado al QR:</label>
           <div class="flex gap-2 max-w-md mx-auto">
             <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200" />
-            <button onclick="generateGeneralQR()" class="px-4 py-2 rounded-xl brand-gradient text-slate-950 font-bold text-xs">Actualizar QR</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW: PLANES Y AFILIACIÓN -->
-    <section id="view-planes" class="hidden space-y-6">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Afilia tu negocio en Kuponic</h2>
-        <p class="text-sm text-slate-300">
-          Conecta tu hotel, discoteca, restaurante, tienda o licorería con turistas y clientes en toda la isla. Solicita información o activa tu ficha hoy mismo.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <span class="text-xs font-bold uppercase text-amber-300">Plan Base</span>
-            <h3 class="text-xl font-bold text-white">Presencia Isla</h3>
-            <p class="text-xs text-slate-400">Ideal para tiendas, licorerías y restaurantes locales que buscan visibilidad directa.</p>
-            <ul class="text-sm text-slate-300 space-y-2 pt-2">
-              <li>✓ Ficha completa en el directorio</li>
-              <li>✓ 1 cupón o promoción activa</li>
-              <li>✓ Botón directo a WhatsApp</li>
-              <li>✓ Código QR individual del local</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/584220525333?text=Hola%20Yuman%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Plan%20Presencia%20Isla%20en%20Kuponic" target="_blank" class="block text-center py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
-            Consultar Plan Base
-          </a>
-        </div>
-
-        <div class="rounded-3xl p-6 bg-gradient-to-b from-amber-500/20 to-slate-900 border-2 border-amber-400 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-amber-400 text-slate-950">Más solicitado</span>
-            <h3 class="text-xl font-bold text-white">Destacado Isla</h3>
-            <p class="text-xs text-slate-300">Para hoteles, discotecas, tiendas y licorerías de alto movimiento en toda Margarita.</p>
-            <ul class="text-sm text-slate-200 space-y-2 pt-2">
-              <li>✓ Posición destacada en su categoría</li>
-              <li>✓ Hasta 3 promociones o combos activos</li>
-              <li>✓ Botón directo de pedidos/reservas por WhatsApp</li>
-              <li>✓ QR personalizado para mostrador o recepción</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/584220525333?text=Hola%20Yuman%2C%20quiero%20afiliar%20mi%20negocio%20con%20el%20Plan%20Destacado%20en%20Kuponic" target="_blank" class="block text-center py-3 rounded-xl brand-gradient text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition">
-            Solicitar Plan Destacado
-          </a>
-        </div>
-
-        <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <span class="text-xs font-bold uppercase text-orange-300">Alianza Comercial</span>
-            <h3 class="text-xl font-bold text-white">Red & Sucursales</h3>
-            <p class="text-xs text-slate-400">Para cadenas hoteleras, franquicias de tiendas/licorerías y eventos en la isla.</p>
-            <ul class="text-sm text-slate-300 space-y-2 pt-2">
-              <li>✓ Múltiples sucursales o eventos activos</li>
-              <li>✓ Campañas de temporada y fines de semana</li>
-              <li>✓ Soporte prioritario directo</li>
-              <li>✓ Material QR listo para imprimir</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/584220525333?text=Hola%20Yuman%2C%20me%20interesa%20una%20Alianza%20Comercial%20en%20Kuponic" target="_blank" class="block text-center py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
-            Hablar por WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW: ADMIN / PANEL -->
-    <section id="view-admin" class="hidden space-y-6">
-      <div class="glass-card rounded-3xl p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-extrabold text-white">Panel de Administración Kuponic</h2>
-            <p class="text-xs text-slate-400">Agrega, edita o elimina hoteles, discotecas, restaurantes, tiendas, licorerías y locales.</p>
-          </div>
-          <button onclick="resetDefaultVenues()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
-            Restaurar ejemplos iniciales
-          </button>
-        </div>
-
-        <form id="venueForm" onsubmit="saveVenue(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <input type="hidden" id="editId" />
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Nombre del local *</label>
-            <input id="fName" required type="text" placeholder="Ej. Bodegón & Licorería Margarita" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Categoría *</label>
-            <select id="fCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
-              <option value="Hoteles">Hoteles</option>
-              <option value="Discotecas">Discotecas</option>
-              <option value="Restaurantes">Restaurantes</option>
-              <option value="Tiendas">Tiendas</option>
-              <option value="Licorerías">Licorerías</option>
-              <option value="Locales">Otros Locales</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Zona en la isla *</label>
-            <input id="fZone" required type="text" placeholder="Ej. Pampatar / Juangriego / Porlamar / Playa El Agua" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Cupón o promoción destacada *</label>
-            <input id="fPromo" required type="text" placeholder="Ej. 15% OFF en compras o combo fin de semana" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">WhatsApp del local (con código 58) *</label>
-            <input id="fWhatsapp" required type="text" placeholder="584220525333" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-300 mb-1">Horario</label>
-            <input id="fHours" type="text" placeholder="Ej. Lun a Dom • 9:00 AM - 11:00 PM" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs text-slate-300 mb-1">Descripción y condiciones del beneficio *</label>
-            <textarea id="fDescription" required rows="2" placeholder="Describe el lugar y cómo canjear el cupón Kuponic..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"></textarea>
-          </div>
-          <div class="sm:col-span-2 flex gap-2">
-            <button type="submit" class="px-5 py-2.5 rounded-xl brand-gradient text-slate-950 font-extrabold text-sm">Guardar Local</button>
-            <button type="button" onclick="clearForm()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold">Limpiar</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 space-y-3">
-        <h3 class="text-base font-bold text-white">Locales registrados actualmente</h3>
-        <div id="adminList" class="divide-y divide-slate-800"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Venue Detail & QR Modal -->
-  <div id="venueModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-3xl max-w-lg w-full p-6 space-y-5 relative border border-amber-400/30">
-      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center font-bold">✕</button>
-      <div class="space-y-2">
-        <div class="flex items-center gap-2">
-          <span id="mCategory" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300"></span>
-          <span id="mZone" class="text-xs text-slate-400"></span>
-        </div>
-        <h3 id="mName" class="text-2xl font-extrabold text-white"></h3>
-        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/30">
-          <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Cupón Kuponic Activo</p>
-          <p id="mPromo" class="text-base font-extrabold text-white mt-0.5"></p>
-        </div>
-      </div>
-
-      <p id="mDescription" class="text-sm text-slate-300 leading-relaxed"></p>
-      <p id="mHours" class="text-xs text-slate-400"></p>
-
-      <div class="flex flex-col sm:flex-row items-center gap-4 pt-2 border-t border-slate-800">
-        <div class="bg-white p-2.5 rounded-xl shrink-0">
-          <div id="modalQr"></div>
-        </div>
-        <div class="space-y-2 text-center sm:text-left flex-1">
-          <p class="text-xs text-slate-300 font-semibold">Escanea o presenta este cupón en el local</p>
-          <a id="mWhatsappBtn" href="#" target="_blank" class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">
-            Canjear / Consultar por WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div>
-        <p class="font-bold text-slate-200">© 2026 Kuponic — Todos los derechos reservados.</p>
-        <p>Creado y desarrollado por <strong class="text-amber-300">Yuman Marín Jr.</strong> • Nueva Esparta, Venezuela.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="privacidad.html" class="text-amber-300 hover:underline">Política de Privacidad</a>
-        <a href="mailto:yumanmarin64@gmail.com" class="hover:text-
+            <button onclick="generateGeneralQR()" class="px-4 py-2 rounded-xl brand-gradient text-slate-950
